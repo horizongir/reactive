@@ -17,9 +17,7 @@
       "properties": {
         "Configuration": "Release45"
       },
-      "enumSortOrder": "declaringOrder",
-      "includeExplicitInterfaceImplementations": true,
-      "filter": "filter.yml"
+      "enumSortOrder": "declaringOrder"
     }
   ],
   "build": {

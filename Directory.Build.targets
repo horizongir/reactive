@@ -1,0 +1,9 @@
+<Project>
+  <!-- Resolves .NET Framework 4.5 reference assemblies from the package downloaded by the documentation build -->
+  <PropertyGroup>
+    <ReferenceAssembliesNet45Path>$(MSBuildThisFileDirectory)artifacts/packages/microsoft.netframework.referenceassemblies.net45/1.0.3/build</ReferenceAssembliesNet45Path>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework' And '$(TargetFrameworkVersion)' == 'v4.5' And Exists('$(ReferenceAssembliesNet45Path)')">
+    <TargetFrameworkRootPath>$(ReferenceAssembliesNet45Path)</TargetFrameworkRootPath>
+  </PropertyGroup>
+</Project>

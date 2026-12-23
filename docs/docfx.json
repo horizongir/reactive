@@ -1,34 +1,39 @@
 {
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
   "metadata": [
     {
       "src": [
         {
+          "src": "../Rx.NET/Source/",
           "files": [
             "System.Reactive.Core/*.csproj",
             "System.Reactive.Interfaces/*.csproj",
             "System.Reactive.Linq/*.csproj",
             "System.Reactive.PlatformServices/*.csproj"
-          ],
-          "src": "../Rx.NET/Source"
+          ]
         }
       ],
-      "dest": "api",
-      "disableGitFeatures": false,
-      "disableDefaultFilter": false
+      "output": "../artifacts/docs/api/",
+      "properties": {
+        "Configuration": "Release45"
+      },
+      "enumSortOrder": "declaringOrder",
+      "includeExplicitInterfaceImplementations": true,
+      "filter": "filter.yml"
     }
   ],
   "build": {
     "content": [
       {
         "files": [
-          "api/**.yml"
+          "*.md",
+          "toc.yml"
         ]
       },
       {
-        "files": [
-          "toc.yml",
-          "*.md"
-        ]
+        "src": "../artifacts/docs/api/",
+        "dest": "api",
+        "files": "**/*.yml"
       }
     ],
     "resource": [
@@ -41,32 +46,31 @@
       }
     ],
     "overwrite": [
-      {
-        "files": [
-          "apidoc/**.md"
-        ],
-        "exclude": [
-          "obj/**",
-          "_site/**"
-        ]
-      }
+      "apidoc/**/*.md"
     ],
-    "dest": "_site",
-    "globalMetadata": {
-      "_appLogoPath": "logo.png"
-    },
-    "globalMetadataFiles": [],
-    "fileMetadataFiles": [],
+    "output": "../artifacts/docs/site/",
     "template": [
       "default",
-      "templates/html"
+      "modern"
     ],
-    "postProcessors": [ "ExtractSearchIndex" ],
-    "markdownEngineName": "markdig",
-    "xrefService": [ "https://xref.docs.microsoft.com/query?uid={uid}" ],
-    "noLangKeyword": false,
-    "keepFileLink": false,
-    "cleanupCacheHistory": false,
-    "disableGitFeatures": false
+    "sitemap": {
+      "baseUrl": "https://horizongir.github.io/reactive"
+    },
+    "globalMetadata": {
+      "_appName": "Reactive Extensions",
+      "_appTitle": "Reactive Extensions",
+      "_appLogoPath": "logo.png",
+      "_appFaviconPath": "favicon.ico",
+      "_enableSearch": true,
+      "_gitContribute": {
+        "apiSpecFolder": "docs/apidoc"
+      }
+    },
+    "markdownEngineProperties": {
+      "markdigExtensions": [
+        "attributes",
+        "customcontainers"
+      ]
+    }
   }
 }
